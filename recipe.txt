@@ -1,0 +1,247 @@
+Recipe 12: Setting up Terraform with AWS
+Objective
+Configure Terraform on your system and connect it with an AWS account.
+Assignment Task
+Install Terraform, configure AWS credentials, and verify Terraform can communicate with AWS.
+Guidelines / Steps
+1. Create an AWS account if not already available.
+2. Install the AWS CLI on your machine.
+3. Configure AWS CLI using:
+o Access Key
+o Secret Access Key
+o Default Region
+4. Install Terraform on your system.
+5. Verify installation using:
+o terraform -version
+6. Create a project directory:
+terraform-aws-setup
+7. Create a Terraform configuration file (main.tf).
+8. Configure the AWS provider in the Terraform file.
+9. Initialize Terraform using:
+terraform init
+10. Validate configuration:
+terraform validate
+Expected Outcome
+Terraform should successfully initialize and connect to AWS.
+
+Recipe 13: Creating and Deploying a Simple Infrastructure using Terraform
+Objective
+Deploy a simple AWS resource using Terraform.
+Assignment Task
+Create an AWS S3 bucket using Terraform.
+Guidelines / Steps
+1. Create a Terraform project directory.
+2. Define the AWS provider configuration.
+3. Define a resource block to create an S3 bucket.
+4. Run:
+terraform init
+5. Generate an execution plan:
+terraform plan
+6. Apply the configuration:
+terraform apply
+7. Verify in the AWS Console that the bucket is created.
+8. Destroy the resource using:
+terraform destroy
+Expected Outcome
+A new S3 bucket should be created and managed through Terraform.
+
+Recipe 14: Managing Terraform State in a Team
+Objective
+Learn how Terraform state is managed for collaboration.
+Assignment Task
+Configure remote state storage using AWS S3.
+Guidelines / Steps
+1. Create an S3 bucket to store Terraform state.
+2. Enable versioning for the bucket.
+3. Update Terraform configuration to use a remote backend.
+4. Configure backend settings in Terraform.
+5. Reinitialize Terraform:
+terraform init
+6. Verify state file is stored in S3.
+7. Simulate a team workflow:
+o Clone the project in another directory
+o Run Terraform commands using the same backend.
+Expected Outcome
+Terraform state should be stored remotely and accessible to multiple users.
+
+Recipe 15: Provisioning a Virtual Machine using Terraform
+Objective
+Launch an EC2 instance using Terraform.
+Assignment Task
+Create an AWS EC2 instance.
+Guidelines / Steps
+1. Create a Terraform configuration file.
+2. Define the AWS provider.
+3. Define an EC2 resource block.
+4. Specify:
+o AMI ID
+o Instance type
+o Key pair
+5. Run:
+terraform init
+6. Run:
+terraform plan
+7. Deploy the infrastructure:
+terraform apply
+8. Verify instance creation in AWS Console.
+9. Terminate the instance using Terraform.
+Expected Outcome
+A running EC2 instance managed by Terraform.
+
+
+Recipe 16: Provisioning a Web Server using Terraform
+Objective
+Deploy a web server on an EC2 instance.
+Assignment Task
+
+Create an EC2 instance and configure Apache or Nginx web server.
+Guidelines / Steps
+1. Create Terraform configuration for EC2.
+2. Configure Security Groups to allow:
+o SSH (port 22)
+o HTTP (port 80)
+3. Add user_data script to install a web server.
+4. Initialize Terraform.
+5. Deploy the infrastructure.
+6. Obtain the public IP address of the instance.
+7. Access the web server using a browser.
+Expected Outcome
+A working web server accessible through a public IP.
+
+
+Recipe 17: Provisioning a Database using Terraform
+Objective
+Deploy a managed database using AWS.
+Assignment Task
+Create an Amazon RDS database instance.
+Guidelines / Steps
+1. Define the AWS provider.
+2. Create a Terraform resource for RDS instance.
+3. Configure parameters:
+o Database engine
+o Instance class
+o Storage
+o Username and password
+4. Configure security groups for database access.
+5. Initialize Terraform.
+6. Deploy the infrastructure.
+7. Verify database creation in AWS.
+Expected Outcome
+A running RDS database instance.
+
+
+Recipe 18: Deploying a Web Application using Terraform
+Objective
+Deploy a simple web application architecture.
+Assignment Task
+Deploy a web application using EC2 and RDS.
+Guidelines / Steps
+1. Create a VPC (optional but recommended).
+2. Create:
+o EC2 instance (web server)
+o RDS instance (database)
+3. Configure security groups to allow communication.
+4. Add user data to configure the application environment.
+5. Deploy using Terraform.
+
+6. Verify connectivity between web server and database.
+Expected Outcome
+A functional web application infrastructure.
+
+
+Recipe 19: Managing Infrastructure Changes using Terraform
+Objective
+Understand how Terraform tracks and applies infrastructure changes.
+Assignment Task
+Modify an existing infrastructure resource.
+Guidelines / Steps
+1. Use an existing Terraform project.
+2. Change configuration parameters such as:
+o EC2 instance type
+o Tags
+3. Run:
+terraform plan
+4. Observe proposed changes.
+5. Apply the changes:
+terraform apply
+6. Verify updates in AWS Console.
+Expected Outcome
+Infrastructure should update without manual intervention.
+
+
+Recipe 20: Using Terraform to Configure Load Balancers
+Objective
+Deploy an AWS load balancer.
+Assignment Task
+Create an Application Load Balancer (ALB) to distribute traffic across EC2 instances.
+Guidelines / Steps
+1. Create multiple EC2 instances.
+2. Define a load balancer resource.
+3. Create:
+o Target groups
+o Listener configuration
+4. Attach EC2 instances to the target group.
+5. Deploy infrastructure.
+6. Test load balancing using browser requests.
+Expected Outcome
+Traffic should be distributed across multiple instances.
+
+
+Recipe 21: Managing Infrastructure Dependencies with Terraform
+Objective
+Understand resource dependencies in Terraform.
+Assignment Task
+Create infrastructure with dependent resources.
+Guidelines / Steps
+1. Create resources such as:
+
+o VPC
+o Subnet
+o EC2 instance
+2. Use implicit or explicit dependencies.
+3. Configure Terraform resource relationships.
+4. Run:
+terraform plan
+5. Apply configuration.
+6. Verify creation order of resources.
+Expected Outcome
+Resources should be created in the correct order.
+
+
+Recipe 22: Using Terraform for Zero-Downtime Deployment
+Objective
+Update infrastructure without service interruption.
+Assignment Task
+Implement a rolling update strategy for EC2 instances.
+Guidelines / Steps
+1. Create multiple EC2 instances behind a load balancer.
+2. Modify instance configuration (example: new AMI).
+3. Configure lifecycle rules in Terraform.
+4. Apply changes using Terraform.
+5. Observe how instances are replaced gradually.
+Expected Outcome
+Infrastructure updates should not interrupt service availability.
+
+
+Recipe 23: Scaling Infrastructure using Terraform
+Objective
+Automatically scale infrastructure resources.
+Assignment Task
+Implement Auto Scaling for EC2 instances.
+Guidelines / Steps
+1. Create a launch template or launch configuration.
+2. Configure an Auto Scaling Group.
+3. Define scaling policies.
+4. Attach the Auto Scaling Group to a load balancer.
+5. Deploy infrastructure using Terraform.
+6. Simulate increased load conditions.
+7. Monitor scaling behavior in AWS.
+Expected Outcome
+EC2 instances should automatically scale based on load conditions.
+Submission Requirements
+Students must submit:
+1. Terraform configuration files
+2. Screenshots of AWS resources
+3. Terraform execution logs
+
+4. Short report explaining each deployment
