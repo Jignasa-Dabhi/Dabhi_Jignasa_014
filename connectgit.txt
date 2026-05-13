@@ -18,7 +18,8 @@ git commit -m "Added app.txt"
 echo "New line added" >> app.txt 
 git diff 
 git add app.txt 
-git commit -m "Updated app.txt" ------------------------------------------------------------------------------------------------------------ 
+git commit -m "Updated app.txt"
+ ------------------------------------------------------------------------------------------------------------ 
 Branching and Isolation 
 • Create a dev branch using git branch 
 • Switch branches using git checkout 
